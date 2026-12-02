@@ -118,6 +118,13 @@ def generate_launch_description():
         arguments=['actuator_cont'],
         output='screen'
     )
+    # 9. Spawner para el controlador del motor giratorio (motor_rot_cont)
+    motor_rot_cont_spawner = Node(
+        package='controller_manager',
+        executable='spawner',
+        arguments=['motor_rot_cont'],
+        output='screen'
+    )
     return LaunchDescription([
         env_ign, 
         env_gz, 
@@ -128,5 +135,6 @@ def generate_launch_description():
         static_tf,
         joint_broad_spawner,
         diff_cont_spawner,
-        actuator_cont_spawner
+        actuator_cont_spawner,
+        motor_rot_cont_spawner
     ])
