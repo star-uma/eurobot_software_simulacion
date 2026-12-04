@@ -1,7 +1,7 @@
 import os
 import tempfile
 import yaml
-from ament_index_python.packages import get_package_share_directory
+from ament_index_python.packages import get_package_share_directory, get_package_prefix
 from launch import LaunchDescription
 from launch.actions import IncludeLaunchDescription, AppendEnvironmentVariable
 from launch.launch_description_sources import PythonLaunchDescriptionSource
@@ -14,6 +14,19 @@ def generate_launch_description():
     # Configuración de variables de entorno para recursos de Gazebo
     env_ign = AppendEnvironmentVariable('IGN_GAZEBO_RESOURCE_PATH', os.path.join(pkg_simulacion, 'worlds'))
     env_gz = AppendEnvironmentVariable('GZ_SIM_RESOURCE_PATH', os.path.join(pkg_simulacion, 'worlds'))
+
+    # Ruta del plugin C++ de succión para que Gazebo lo encuentre.
+    # Gazebo Sim 6 usa IGN_GAZEBO_SYSTEM_PLUGIN_PATH (no IGN_GAZEBO_PLUGIN_PATH).
+    pkg_simulacion_prefix = get_package_prefix('eurobot_software_simulacion')
+    plugin_dir = os.path.join(pkg_simulacion_prefix, 'lib', 'eurobot_software_simulacion')
+    env_plugin = AppendEnvironmentVariable(
+        'IGN_GAZEBO_SYSTEM_PLUGIN_PATH',
+        plugin_dir
+    )
+    env_plugin_gz = AppendEnvironmentVariable(
+        'GZ_SIM_SYSTEM_PLUGIN_PATH',
+        plugin_dir
+    )
 
     # ##########################################################
     # ##########################################################
@@ -83,7 +96,8 @@ def generate_launch_description():
             '/scan@sensor_msgs/msg/LaserScan[ignition.msgs.LaserScan',
             '/camera/image_raw@sensor_msgs/msg/Image[ignition.msgs.Image',
             '/odom@nav_msgs/msg/Odometry[ignition.msgs.Odometry',
-            '/tf@tf2_msgs/msg/TFMessage[ignition.msgs.Pose_V' 
+            '/tf@tf2_msgs/msg/TFMessage[ignition.msgs.Pose_V',
+            '/suction_cmd@std_msgs/msg/Bool]ignition.msgs.Boolean'
         ],
         output='screen'
     )
@@ -125,9 +139,18 @@ def generate_launch_description():
         arguments=['motor_rot_cont'],
         output='screen'
     )
+    # 10. Nodo de control de la ventosa (suction_controller)
+    suction_controller = Node(
+        package='eurobot_software_xbox',
+        executable='suction_controller',
+        name='suction_controller',
+        output='screen'
+    )
     return LaunchDescription([
         env_ign, 
-        env_gz, 
+        env_gz,
+        env_plugin,
+        env_plugin_gz,
         rsp, 
         gazebo, 
         spawn_entity, 
@@ -136,5 +159,6 @@ def generate_launch_description():
         joint_broad_spawner,
         diff_cont_spawner,
         actuator_cont_spawner,
-        motor_rot_cont_spawner
+        motor_rot_cont_spawner,
+        suction_controller
     ])

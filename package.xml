@@ -22,6 +22,11 @@
   <exec_depend>teleop_twist_keyboard</exec_depend>
   <exec_depend>xacro</exec_depend>
   <exec_depend>robot_state_publisher</exec_depend>
+  <!-- Dependencias de Gazebo Ignition para el plugin de succión (C++) -->
+  <depend>libignition-gazebo6-dev</depend>
+  <depend>libignition-msgs8-dev</depend>
+  <depend>libignition-transport11-dev</depend>
+  <depend>libignition-plugin1-dev</depend>
   <!-- Sección reservada para exponer metadatos-->
   <export>
   <!-- Se vuelve a poner el cmake para indicar a colcon que use cmake no python-->
