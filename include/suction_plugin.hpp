@@ -22,7 +22,8 @@ namespace gazebo
 {
 
 /// \brief Sistema de Gazebo que simula una ventosa: al recibir "true" en el
-/// topic de control busca la caja mas cercana a suction_cup_link y las une con
+/// topic de control busca la caja mas cercana al link de referencia
+/// (elevator_carriage_link, que contiene la ventosa fusionada) y las une con
 /// un joint fijo detachable. Al recibir "false" elimina el joint.
 class SuctionPlugin : public System,
                       public ISystemConfigure,
@@ -44,7 +45,7 @@ private:
   /// \brief Callback del topic de Ignition con las ordenes de succion.
   void OnSuctionCmd(const gz::msgs::Boolean &_msg);
 
-  /// \brief Localiza el link de la ventosa (suction_cup_link).
+  /// \brief Localiza el link de referencia (elevator_carriage_link).
   bool FindSuctionLink(EntityComponentManager &_ecm);
 
   /// \brief Devuelve el link de la caja mas cercana dentro del alcance.
@@ -57,11 +58,11 @@ private:
   void RemoveSuctionJoint(EntityComponentManager &_ecm);
 
   // Parametros leidos del SDF
-  std::string suctionLinkName{"suction_cup_link"};
+  std::string suctionLinkName{"elevator_carriage_link"};
   std::string cajaLinkName{"link"};
   std::string controlTopic{"/suction_cmd"};
   int numCajas{30};
-  double maxDistance{0.25};
+  double maxDistance{0.40};
 
   // Entidades de Gazebo
   Entity worldEntity{kNullEntity};

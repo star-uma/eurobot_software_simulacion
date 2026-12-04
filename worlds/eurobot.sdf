@@ -5,11 +5,11 @@
     <!-- Plugin de succión para attach/detach de la ventosa (C++, Gazebo Ignition).
          El library se busca en IGN_GAZEBO_SYSTEM_PLUGIN_PATH (ver sim.launch.py). -->
     <plugin filename="suction_plugin" name="ignition::gazebo::SuctionPlugin">
-      <suction_link>suction_cup_link</suction_link>
+      <suction_link>elevator_carriage_link</suction_link>
       <caja_link>link</caja_link>
       <control_topic>/suction_cmd</control_topic>
       <num_cajas>30</num_cajas>
-      <max_distance>0.25</max_distance>
+      <max_distance>0.40</max_distance>
     </plugin>
 
     <!-- Motores del simulador (Físicas, comandos e interfaz de usuario) -->
