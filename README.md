@@ -39,5 +39,5 @@ ros2 launch eurobot_software_simulacion sim.launch.py
 ```
 ## Control teleop (terminal 2)
 ```bash
-ros2 run teleop_twist_keyboard teleop_twist_keyboard
+ros2 launch eurobot_software_xbox xbox.launch.py
 ```
