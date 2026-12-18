@@ -37,7 +37,12 @@ source install/setup.bash
 ```bash
 ros2 launch eurobot_software_simulacion sim.launch.py
 ```
-## Control teleop (terminal 2)
+## Opción 1: Control teleop por xbox (terminal 2)
 ```bash
 ros2 launch eurobot_software_xbox xbox.launch.py
+```
+
+## Opción 2: Control teleop por teclado (terminal 2)
+```bash
+ros2 launch eurobot_software_keyboard keyboard.launch.py
 ```
